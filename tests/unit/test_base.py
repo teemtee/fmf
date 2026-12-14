@@ -55,6 +55,31 @@ class TestTree:
         with pytest.raises(utils.RootError):
             Tree("/")
 
+    def test_invalid_path(self, tmp_path):
+        """
+        Invalid directory path given
+        """
+
+        with pytest.raises(utils.FileError, match="Invalid directory path"):
+            Tree(str(tmp_path / "does-not-exist"))
+
+    @pytest.mark.skipif(
+        os.geteuid() == 0, reason="Directory permissions do not apply to root")
+    def test_unlistable_parent(self, tmp_path):
+        """
+        Directory which cannot be listed ends the tree root search
+        """
+
+        parent = tmp_path / "parent"
+        child = parent / "child"
+        child.mkdir(parents=True)
+        parent.chmod(0o300)  # traversable, but not listable
+        try:
+            with pytest.raises(utils.RootError):
+                Tree(str(child))
+        finally:
+            parent.chmod(0o700)
+
     def test_hidden(self):
         """
         Hidden files and directories

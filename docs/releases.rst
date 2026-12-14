@@ -15,6 +15,13 @@ fmf library consumers can define custom :ref:`context` dimension
 handling by extending :py:class:`fmf.context.ContextDimension` and
 :py:class:`fmf.context.Context`.
 
+When a directory above the given path cannot be listed, and the
+search for the tree root thus cannot continue, ``RootError`` is
+now raised instead of the plain ``FileError``. This can happen in
+sandboxed environments where even the ``/`` directory cannot be
+listed. A ``FileError`` is still raised when the given path itself
+is invalid.
+
 
 fmf-1.7.0
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

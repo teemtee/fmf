@@ -146,16 +146,21 @@ class Tree:
         """
 
         # Find the tree root
-        root = os.path.abspath(path)
+        start = root = os.path.abspath(path)
         try:
             while ".fmf" not in next(os.walk(root))[1]:
                 if root == "/":
                     raise utils.RootError(
-                        "Unable to find tree root for '{0}'.".format(
-                            os.path.abspath(path)))
+                        "Unable to find tree root for '{0}'.".format(start))
                 root = os.path.abspath(os.path.join(root, os.pardir))
         except StopIteration:
-            raise utils.FileError("Invalid directory path: {0}".format(root))
+            # A directory which cannot be listed ends the search. When it is
+            # the path we were given, that path is invalid. Anywhere above it
+            # we have simply run out of places to look for the tree root.
+            if root == start:
+                raise utils.FileError("Invalid directory path: {0}".format(root))
+            raise utils.RootError(
+                "Unable to find tree root for '{0}', cannot list '{1}'.".format(start, root))
         log.info("Root directory found: {0}".format(root))
         self.root = root
 
