@@ -137,10 +137,24 @@ class Merger:
             return
         if isinstance(value, str):
             value = [value]
+        # Dictionary items in a list (e.g. library requires) get the
+        # substitution applied to their values, keys stay untouched
+        def substitute_values(item: Any) -> Any:
+            if isinstance(item, dict):
+                return {k: substitute_values(v) for k, v in item.items()}
+            if isinstance(item, list):
+                return [substitute_values(v) for v in item]
+            if isinstance(item, str):
+                return re.sub(pattern, replacement, item)
+            return item
+
         for pattern, replacement in [utils.split_pattern_replacement(v) for v in value]:
             if isinstance(data[key], list):
                 try:
-                    data[key] = [re.sub(pattern, replacement, original) for original in data[key]]
+                    data[key] = [
+                        substitute_values(original) if isinstance(original, dict)
+                        else re.sub(pattern, replacement, original)
+                        for original in data[key]]
                 except TypeError:
                     raise utils.MergeError(
                         "MergeError: Key '{0}' in {1} (not a string).".format(
