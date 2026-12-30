@@ -1,0 +1,9 @@
+# Regexp substitution is applied to the values of dictionaries in a list
+require:
+  - pkgA
+  - url: https://old.example.com/lib.git
+    name: /old
+    depth: 1
+
+/regexp:
+    require~: /old/new/

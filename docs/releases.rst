@@ -15,6 +15,9 @@ fmf library consumers can define custom :ref:`context` dimension
 handling by extending :py:class:`fmf.context.ContextDimension` and
 :py:class:`fmf.context.Context`.
 
+The ``~`` merge operation no longer fails on a list which contains
+dictionaries, the substitution is applied to their string values.
+
 
 fmf-1.7.0
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

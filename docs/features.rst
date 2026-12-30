@@ -216,6 +216,8 @@ This input can be either a string or list of strings.
 
 The `re.sub`__ is used to do the substitution thus all features of
 ``re.Pattern`` can be used (named groups, back referencing...).
+If a list contains dictionaries, the substitution is applied to
+their string values, the keys are not changed.
 
 In the fmf file it is better to use single quotes ``'`` as they do
 not need such intensive escaping::

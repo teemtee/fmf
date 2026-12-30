@@ -342,6 +342,15 @@ class TestTree:
         # thus /Tier2/t3/ no longer matches.
         assert ['t1', 't2'] == child.data['tags']
 
+    def test_merge_regexp_list_with_dict(self):
+        """
+        Substitute values of dictionary items in a list, keep their keys
+        """
+
+        child = self.merge.find('/regexp-list/regexp')
+        assert child.data['require'] == [
+            'pkgA', {'url': 'https://new.example.com/lib.git', 'name': '/new', 'depth': 1}]
+
     def test_merge_minus_regexp(self):
         """
         Merging with '-~' operation
