@@ -342,23 +342,13 @@ class TestTree:
         # thus /Tier2/t3/ no longer matches.
         assert ['t1', 't2'] == child.data['tags']
 
-    def test_merge_regexp_list_with_dict(self, tmp_path):
+    def test_merge_regexp_list_with_dict(self):
         """
         Substitute values of dictionary items in a list, keep their keys
         """
-        (tmp_path / '.fmf').mkdir()
-        (tmp_path / '.fmf' / 'version').write_text('1\n')
-        (tmp_path / 'main.fmf').write_text(
-            'require:\n'
-            '  - pkgA\n'
-            '  - url: https://old.example.com/lib.git\n'
-            '    name: /old\n'
-            '    depth: 1\n'
-            'require~: /old/new/\n')
 
-        node = Tree(str(tmp_path)).find('/')
-
-        assert node.data['require'] == [
+        child = self.merge.find('/regexp-list/regexp')
+        assert child.data['require'] == [
             'pkgA', {'url': 'https://new.example.com/lib.git', 'name': '/new', 'depth': 1}]
 
     def test_merge_minus_regexp(self):
